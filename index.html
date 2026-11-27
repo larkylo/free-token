@@ -89,6 +89,45 @@
   .urgent strong{color:var(--red);font-weight:700}
   .urgent b{font-variant-numeric:tabular-nums}
 
+  /* ————— today : 今日必领榜 ————— */
+  .today{margin:22px auto 0;max-width:860px;background:var(--ink);color:var(--bg);border-radius:var(--radius-lg);box-shadow:var(--card-shadow);padding:22px 22px 10px;overflow:hidden}
+  .today-head{display:flex;justify-content:space-between;align-items:flex-end;gap:14px 20px;flex-wrap:wrap;padding:2px 2px 14px}
+  .today-head h2{margin:0;font-size:24px;font-weight:700;letter-spacing:-.022em;line-height:1.15}
+  .today-head h2 em{font-style:normal;opacity:.55;font-weight:600}
+  .today-head p{margin:5px 0 0;font-size:13px;line-height:1.55;opacity:.68;letter-spacing:-.004em}
+  .today-window{flex-shrink:0;font-size:12px;font-weight:700;letter-spacing:.01em;background:var(--red);color:#fff;padding:6px 11px;border-radius:980px;line-height:1.3;font-variant-numeric:tabular-nums;white-space:nowrap}
+  .today-list{display:grid}
+  .today-item{display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:6px 16px;align-items:start;padding:16px 2px 18px;border-top:1px solid rgba(128,128,128,.28)}
+  .today-rank{font-size:28px;font-weight:800;letter-spacing:-.03em;line-height:1;font-variant-numeric:tabular-nums;padding-top:2px}
+  .today-item:nth-child(1) .today-rank{color:#ffd60a}
+  .today-item:nth-child(2) .today-rank{opacity:.92}
+  .today-item:nth-child(3) .today-rank{opacity:.62}
+  .today-main{min-width:0}
+  .today-name{font-size:17px;font-weight:700;letter-spacing:-.018em;line-height:1.3;text-wrap:balance}
+  .today-reason{margin-top:3px;font-size:13.5px;font-weight:600;line-height:1.45;letter-spacing:-.006em}
+  .today-steps{margin-top:4px;font-size:13px;line-height:1.55;opacity:.68;letter-spacing:-.004em;text-wrap:pretty}
+  .today-meta{display:flex;gap:5px;flex-wrap:wrap;margin-top:9px}
+  .today-meta span{font-size:11px;font-weight:600;line-height:1.3;padding:4px 8px;border-radius:980px;border:1px solid rgba(128,128,128,.45);letter-spacing:.01em;white-space:nowrap}
+  .today-meta span.hot{border-color:transparent;background:var(--red);color:#fff}
+  .today-side{text-align:right;display:grid;gap:9px;justify-items:end}
+  .today-quota{font-size:22px;font-weight:800;letter-spacing:-.024em;line-height:1.05;font-variant-numeric:tabular-nums;white-space:nowrap}
+  .today-quota small{display:block;margin-top:3px;font-size:11px;font-weight:500;opacity:.62;letter-spacing:-.004em;line-height:1.3}
+  .today-actions{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+  .today-go{display:inline-flex;align-items:center;justify-content:center;background:var(--bg);color:var(--ink);text-decoration:none;font-size:13px;font-weight:700;letter-spacing:-.008em;line-height:1.2;padding:8px 15px;border-radius:980px;min-height:36px;white-space:nowrap}
+  .today-claim{background:transparent;color:var(--bg);border:1px solid rgba(128,128,128,.55);font-size:13px;font-weight:500;letter-spacing:-.008em;line-height:1.2;padding:8px 13px;border-radius:980px;min-height:36px;cursor:pointer;white-space:nowrap}
+  .today-claim.done{background:var(--green);border-color:transparent;color:#fff;font-weight:600}
+  .today-foot{padding:11px 2px 12px;border-top:1px solid rgba(128,128,128,.28);font-size:12px;line-height:1.6;opacity:.62;letter-spacing:.005em}
+  @media (prefers-color-scheme: dark){.today-item:nth-child(1) .today-rank{color:#9a6a00}}
+  @media(max-width:620px){
+    .today{padding:18px 16px 6px}
+    .today-item{grid-template-columns:34px minmax(0,1fr)}
+    .today-rank{font-size:24px}
+    .today-side{grid-column:2;text-align:left;justify-items:start;margin-top:4px}
+    .today-quota small{display:inline;margin:0 0 0 4px}
+    .today-actions{justify-content:flex-start}
+    .today-window{white-space:normal}
+  }
+
   /* ————— ads ————— */
   .ad{margin:28px 0 4px;border:1px dashed var(--line-strong);border-radius:var(--radius);background:var(--surface);padding:22px 24px;display:flex;justify-content:space-between;align-items:center;gap:18px;flex-wrap:wrap}
   .ad small{letter-spacing:.12em;font-size:10.5px;line-height:1.4;color:var(--tertiary);font-weight:700}
@@ -216,6 +255,18 @@
     <div class="urgent" role="note"><strong>月底关窗提醒：</strong>七牛云 Conatus、阿里云百炼新用户赠额、火山方舟双 11 赠额都在 <b>11 月 30 日 23:59</b> 截止，只剩 3 天。要领先领这三条，别等过期。</div>
   </header>
 
+  <section class="today" aria-label="今日必领榜">
+    <div class="today-head">
+      <div>
+        <h2>今日必领榜 <em>TOP 3</em></h2>
+        <p>没时间全看？先领这三条。按「快到期 × 额度大 × 零成本」排，11 月 27 日核实。</p>
+      </div>
+      <span class="today-window">11 / 30 一起关窗 · 只剩 3 天</span>
+    </div>
+    <div class="today-list" id="todayList"></div>
+    <p class="today-foot">三条都是国内直连、零成本。领完在榜上点「已领」打勾，下面列表会同步；其余情报在下方慢慢挑。</p>
+  </section>
+
   <!-- 广告位 1：顶部横幅 -->
   <div class="ad" aria-label="广告位">
     <div><small>AD · 顶部横幅 728×90</small><strong>广告位招租 — 面向 AI 开发者与工具用户</strong><span>适合 API 平台、云服务、AI 工具投放。标注「广告」，不混入情报列表。咨询邮箱：<span class="mail-plain">larkylo-muse-007@muse.ai</span>（点右侧按钮复制后，用你的邮箱发信即可）</span></div>
@@ -323,6 +374,52 @@ function daysLeft(due){
   var d=new Date(due+"T23:59:59+08:00");
   return Math.ceil((d-now)/86400000);
 }
+var TODAY_REASON={
+ "qiniu":"单日额度最大的一条，过期直接停服",
+ "bailian":"新用户 7000 万，不去活动页手动领就没有",
+ "volcark":"双 11 赠额最后一波，错过不再补"
+};
+var TODAY_STEPS={
+ "qiniu":"领取步骤：注册 → 实名认证 → 控制台领 API Key，当天就能用",
+ "bailian":"领取步骤：开通百炼 → 活动页手动领取 → 用华北 2（北京）通用密钥抵扣",
+ "volcark":"领取步骤：登录方舟控制台 → 活动页领取 → 调用时自动按 Token 抵扣"
+};
+function renderToday(){
+  var el=document.getElementById("todayList");
+  if(!el) return;
+  var top=OFFERS.filter(function(o){var dl=daysLeft(o.due);return dl===null||dl>=0;}).slice().sort(function(a,b){
+    var da=a.due||"9999", db=b.due||"9999";
+    if(da!==db) return da.localeCompare(db);
+    return b.quotaRank-a.quotaRank;
+  }).slice(0,3);
+  el.innerHTML=top.map(function(o,i){
+    var dl=daysLeft(o.due);
+    var isDone=!!claimed[o.id];
+    var dueChip=dl!==null?'<span class="hot">剩 '+dl+' 天 · '+o.dueLabel+'</span>':'<span>'+o.dueLabel+'</span>';
+    var freeChip=o.costFree?'<span>零成本</span>':'<span>'+o.cost+'</span>';
+    return '<article class="today-item">'
+      +'<div class="today-rank" aria-label="第 '+(i+1)+' 名">'+(i+1)+'</div>'
+      +'<div class="today-main">'
+      +'<div class="today-name">'+o.name+'</div>'
+      +'<div class="today-reason">'+(TODAY_REASON[o.id]||o.catLabel+' · 优先领')+'</div>'
+      +'<div class="today-steps">'+(TODAY_STEPS[o.id]||('领取条件：'+o.cond))+'</div>'
+      +'<div class="today-meta">'+dueChip+'<span>'+o.cond+'</span><span>'+o.regionUse+'</span>'+freeChip+'</div>'
+      +'</div>'
+      +'<div class="today-side">'
+      +'<div class="today-quota">'+o.quota+'<small>'+o.unit+'</small></div>'
+      +'<div class="today-actions"><a class="today-go" href="'+o.url+'" target="_blank" rel="noopener">去领取 →</a>'
+      +'<button type="button" class="today-claim'+(isDone?' done':'')+'" data-today-claim="'+o.id+'" aria-pressed="'+(isDone?'true':'false')+'">'+(isDone?'✓ 已领':'标记已领')+'</button></div>'
+      +'</div></article>';
+  }).join("");
+  el.querySelectorAll("[data-today-claim]").forEach(function(b){
+    b.addEventListener("click",function(){
+      var id=b.getAttribute("data-today-claim");
+      claimed[id]=!claimed[id];
+      toast(claimed[id]?"已标记为已领（仅本页有效）":"已取消标记");
+      render();
+    });
+  });
+}
 function toast(msg){
   toastEl.textContent=msg;
   toastEl.classList.add("show");
@@ -330,6 +427,7 @@ function toast(msg){
   toastTimer=setTimeout(function(){toastEl.classList.remove("show")},1800);
 }
 function render(){
+  renderToday();
   var q=document.getElementById("q").value.trim().toLowerCase();
   var onlyFree=document.getElementById("onlyFree").checked;
   var sort=document.getElementById("sort").value;
